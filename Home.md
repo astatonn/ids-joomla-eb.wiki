@@ -148,6 +148,7 @@ curl -LJO "https://github.com/astatonn/ids-joomla-eb/archive/refs/heads/master.z
 
 *Certifique-se de substituir "/caminho/para/a/pasta" pelo caminho correto onde você extraiu os arquivos do projeto.*
 
+
 ## Docker: Configuração do Joomla com Docker 
 
 ### Requisitos
@@ -157,60 +158,59 @@ curl -LJO "https://github.com/astatonn/ids-joomla-eb/archive/refs/heads/master.z
 
 ### Configuração
 
-1. **Baixe o arquivo Docker Compose**  
+1.**Baixe o arquivo Docker Compose**  
    O arquivo docker-compose.yaml está disponível no repositório oficial do [Docker Hub Joomla](https://hub.docker.com/_/joomla). 
 
-2. **Edite o arquivo docker-compose.yaml**  
+2.**Edite o arquivo docker-compose.yaml**  
    Abra o arquivo docker-compose.yaml e personalize as credenciais do banco de dados e do Joomla conforme necessário. Certifique-se de ajustar os seguintes parâmetros:
-   
-   - Banco de Dados:
-     
 
-yaml
+- Banco de Dados:
+
+```yaml
      MYSQL_DATABASE: seu_nome_banco
      MYSQL_USER: seu_usuario
      MYSQL_PASSWORD: sua_senha
      MYSQL_ROOT_PASSWORD: sua_senha_root
+```
 
+- Joomla:
 
-   - Joomla:
-     
-
-yaml
+```yaml
      JOOMLA_DB_HOST: nome_do_servico_db
      JOOMLA_DB_NAME: seu_nome_banco
      JOOMLA_DB_USER: seu_usuario
      JOOMLA_DB_PASSWORD: sua_senha
+```
 
+3.**Execute o Docker Compose**  
 
-
-3. **Execute o Docker Compose**  
    No diretório onde o arquivo docker-compose.yaml está localizado, execute o comando a seguir para iniciar os containers:
-   
 
-bash
-   docker-compose up -d
+```bash
+docker-compose up -d
+```
 
+Se desejar ver os logs de execução do joomla retire o `-d`
 
-4. **Acesse o Joomla**
+4.**Acesse o Joomla**
+
   Se estiver utilizando as portas padrão configuradas no docker-compose.yaml, o Joomla estará disponível em http://localhost:8080. Caso contrário, substitua localhost pelo seu endereço IP ou nome de domínio.
 
-5. **Importar o template**
-    Não sera possivel importar o template pelo painel de administrador do Joomla. Para isso, voce deve copiar a pasta do template para o joomla. Para isso, execute o comando abaixo:
-    
+5.**Importar o template**
 
-bash
+Não sera possível importar o template pelo painel de administrador do Joomla. Para isso, você deve copiar a pasta do template para o joomla. Para isso, execute o comando abaixo:
+
+```bash
     docker cp ids-joomla-eb <id-do-seu-container>:/var/www/html/tmp
+```
 
+- Para saber o id do container, execute o comando abaixo:
 
-    Para saber o id do container, execute o comando abaixo:
-    
-
-bash
+```bash
     docker ps
+```
 
-
-    agora acesse localhost:8080/administrator -> System -> Templates -> Site Templates -> Styles -> Configure como default o template IDS Gov...
+- agora acesse `localhost:8080/administrator -> System -> Templates -> Site Templates -> Styles -> Configure como default o template IDS Gov...`
 
 ## Contribuições
 Este espaço está aberto a contribuições da comunidade. Sinta-se livre para enviar _pull requests_ ou relatar falhas ou sugestões.
